@@ -1,0 +1,46 @@
+body {
+  background-color: #000;
+}
+
+.container p {
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+.container {
+  width: 80%;
+  margin: 1em auto;
+  line-height: 2;
+  font-family: "Courier New", Courier, monospace;
+  position: relative;
+}
+
+.eraser {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.text {
+  --p: 1%;
+  background: linear-gradient(
+    to right,
+    #0000 var(--p),
+    #000 calc(var(--p) + 100px)
+  );
+  color: transparent;
+  animation: erase 5s linear forwards;
+}
+
+@property --p {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+@keyframes erase {
+  to {
+    --p: 100%;
+  }
+}
